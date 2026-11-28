@@ -70,6 +70,10 @@
   .step.show .b{animation:hien .35s ease-out}
   @keyframes hien{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
   .ln{display:block;margin:3px 0}
+  .perm6{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:8px 0}
+  .perm6 .trios{display:grid;grid-template-columns:repeat(3,auto);gap:8px 14px}
+  .trio{display:inline-flex;gap:3px}
+  .trio i{font-style:normal;width:28px;height:28px;border-radius:6px;display:grid;place-items:center;font-weight:800;font-size:15px}
   .ln[style*="overflow-x"] .katex{white-space:nowrap;font-size:1.05em}
 
   .fig{background:#fff;border:1.5px solid var(--mint);border-radius:12px;padding:10px;margin:10px 0;text-align:center}
@@ -904,7 +908,21 @@
         <tr><td>$4 + 2 + 1$</td><td>một chữ số 1, hai chữ số 2, bốn chữ số 4</td><td>Vị trí chữ số 1: 7 cách; 2 vị trí chữ số 2 trong 6 vị trí còn lại: $6 \times 5 : 2 = 15$ cách</td><td>$7 \times 15 = 105$</td></tr>
       </table>
       </div>
-      <div class="tip">Vì sao chia 6 khi chọn 3 vị trí? Chọn lần lượt có $7 \times 6 \times 5$ cách, nhưng mỗi bộ 3 vị trí bị đếm $3 \times 2 \times 1 = 6$ lần (do đổi thứ tự).</div>
+      <div class="tip">
+        <span class="ln"><b>Vì sao chia 6 khi chọn 3 vị trí?</b></span>
+        <span class="ln">Giả sử ba chữ số 3 được tô ba màu khác nhau: đỏ, xanh, vàng.</span>
+        <span class="ln">Thẻ đỏ có 7 chỗ, thẻ xanh còn 6 chỗ, thẻ vàng còn 5 chỗ: $7 \times 6 \times 5 = 210$ (cách)</span>
+        <span class="ln">Nhưng thực ra ba chữ số 3 giống hệt nhau.</span>
+        <span class="ln">Ví dụ ba thẻ màu đặt vào ô 1, 2, 3 có 6 cách:</span>
+        <div class="perm6">
+          <div class="trios"><span class="trio"><i style="background:#d23c3c;color:#fff">3</i><i style="background:#1f5fbf;color:#fff">3</i><i style="background:#FFDA0F;color:#28222E">3</i></span><span class="trio"><i style="background:#d23c3c;color:#fff">3</i><i style="background:#FFDA0F;color:#28222E">3</i><i style="background:#1f5fbf;color:#fff">3</i></span><span class="trio"><i style="background:#1f5fbf;color:#fff">3</i><i style="background:#d23c3c;color:#fff">3</i><i style="background:#FFDA0F;color:#28222E">3</i></span><span class="trio"><i style="background:#1f5fbf;color:#fff">3</i><i style="background:#FFDA0F;color:#28222E">3</i><i style="background:#d23c3c;color:#fff">3</i></span><span class="trio"><i style="background:#FFDA0F;color:#28222E">3</i><i style="background:#d23c3c;color:#fff">3</i><i style="background:#1f5fbf;color:#fff">3</i></span><span class="trio"><i style="background:#FFDA0F;color:#28222E">3</i><i style="background:#1f5fbf;color:#fff">3</i><i style="background:#d23c3c;color:#fff">3</i></span></div>
+          <span class="arrow">→ xóa màu →</span>
+          <span class="trio"><i style="background:#e9ece9;color:#28222E">3</i><i style="background:#e9ece9;color:#28222E">3</i><i style="background:#e9ece9;color:#28222E">3</i></span>
+        </div>
+        <span class="ln">Xóa màu đi thì cả 6 cách đều là cùng một mật mã (3 3 3 ở ô 1, 2, 3).</span>
+        <span class="ln">Có 6 cách vì: ô thứ nhất có 3 thẻ để chọn, ô thứ hai còn 2 thẻ, ô thứ ba còn 1 thẻ: $3 \times 2 \times 1 = 6$ (cách)</span>
+        <span class="ln">Mỗi mật mã bị đếm 6 lần, nên số mật mã là: $210 : 6 = 35$</span>
+      </div>
     </div></div>
     <div class="step"><button class="n">3</button><div class="b">
       <span class="ln">Số mật mã của Archimedes là: $1 + 7 + 21 + 35 + 105 = 169$ (mật mã)</span>
