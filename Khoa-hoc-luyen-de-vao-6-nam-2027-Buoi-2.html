@@ -22,6 +22,10 @@
   header h1{margin:0;font-size:clamp(26px,4.5vw,40px);font-weight:800;letter-spacing:.3px}
   header p{margin:10px 0 0;color:var(--yellow);font-weight:700;letter-spacing:.5px}
   nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--mint);padding:8px 12px;display:flex;flex-direction:column;gap:6px}
+  nav .nav-toggle{align-self:center;font:inherit;font-size:14px;font-weight:700;border:0;border-radius:999px;background:var(--core);color:#fff;padding:5px 16px;cursor:pointer}
+  nav .nav-toggle:hover{background:var(--deep);color:var(--yellow)}
+  nav .nav-body{display:flex;flex-direction:column;gap:6px}
+  nav.collapsed .nav-body{display:none}
   nav .nrow{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-items:center}
   nav a.grp{background:var(--core);color:#fff;font-weight:700}
   nav a.grp:hover{background:var(--deep);color:var(--yellow)}
@@ -70,6 +74,8 @@
   .step.show .b{animation:hien .35s ease-out}
   @keyframes hien{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
   .ln{display:block;margin:3px 0}
+  .ln .katex{white-space:nowrap}
+  .nw{white-space:nowrap}
   .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 24px;margin:4px 0 10px}
   .ln[style*="overflow-x"] .katex{white-space:nowrap;font-size:1.05em}
 
@@ -112,7 +118,9 @@
   <p>Môn Toán · Buổi 2</p>
 </header>
 
-<nav>
+<nav class="collapsed">
+  <button type="button" class="nav-toggle" aria-expanded="false">☰ Chọn câu ▾</button>
+  <div class="nav-body">
   <div class="nrow">
     <a class="grp" href="#p1">Phần 1 · Lương Thế Vinh</a>
     <a class="num" href="#c1" title="Câu 1">1</a><a class="num" href="#c2" title="Câu 2">2</a><a class="num" href="#c3" title="Câu 3">3</a><a class="num" href="#c4" title="Câu 4">4</a><a class="num" href="#c5" title="Câu 5">5</a><a class="num" href="#c6" title="Câu 6">6</a><a class="num" href="#c7" title="Câu 7">7</a><a class="num" href="#c8" title="Câu 8">8</a><a class="num" href="#c9" title="Câu 9">9</a><a class="num" href="#c10" title="Câu 10">10</a><a class="num" href="#c11" title="Câu 11">11</a><a class="num" href="#c12" title="Câu 12">12</a>
@@ -120,6 +128,7 @@
   <div class="nrow">
     <button type="button" class="pill" onclick="toggleAll(true)">Mở tất cả</button>
     <button type="button" class="pill" onclick="toggleAll(false)">Thu gọn tất cả</button>
+  </div>
   </div>
 </nav>
 
@@ -146,7 +155,7 @@
   <details class="lg"><summary>✏️ Lời giải</summary><div class="in">
     <div class="step"><button class="n">1</button><div class="b">
       <span class="ln">Coi số học sinh cả lớp là 3 phần bằng nhau thì số học sinh nữ là 2 phần.</span>
-      <span class="ln">Số học sinh nam chiếm: $3 - 2 = 1$ (phần)</span>
+      <span class="ln">Số học sinh nam chiếm: <span class="nw">$3 - 2 = 1$ (phần)</span></span>
       <div class="fig">
         <svg viewBox="0 0 440 110" width="440">
           <text x="8" y="50" font-size="15" font-weight="700" fill="#1C581F">Cả lớp:</text>
@@ -161,7 +170,7 @@
     </div></div>
     <div class="step"><button class="n">2</button><div class="b">
       <span class="ln">1 phần ứng với 11 học sinh.</span>
-      <span class="ln">Số học sinh của lớp đó là: $11 \times 3 = 33$ (học sinh)</span>
+      <span class="ln">Số học sinh của lớp đó là: <span class="nw">$11 \times 3 = 33$ (học sinh)</span></span>
       <div class="kq">Đáp án: A.</div>
     </div></div>
   </div></details>
@@ -192,7 +201,7 @@
       <span class="ln">Số học sinh nữ tăng thêm 50 bạn.</span>
     </div></div>
     <div class="step"><button class="n">2</button><div class="b">
-      <span class="ln">Lúc đầu số học sinh nữ chiếm: $45\% = \dfrac{45}{100} = \dfrac{9}{20}$ (tổng số học sinh)</span>
+      <span class="ln">Lúc đầu số học sinh nữ chiếm: <span class="nw">$45\% = \dfrac{45}{100} = \dfrac{9}{20}$ (tổng số học sinh)</span></span>
       <span class="ln">Lúc sau số học sinh nữ chiếm $\dfrac{7}{15}$ tổng số học sinh.</span>
       <div class="fig">
         <div class="flow">
@@ -204,8 +213,8 @@
       </div>
     </div></div>
     <div class="step"><button class="n">3</button><div class="b">
-      <span class="ln">50 học sinh nữ thêm vào ứng với: $\dfrac{28}{60} - \dfrac{27}{60} = \dfrac{1}{60}$ (tổng số học sinh)</span>
-      <span class="ln">Số học sinh dự thi là: $50 : \dfrac{1}{60} = 3000$ (học sinh)</span>
+      <span class="ln">50 học sinh nữ thêm vào ứng với: <span class="nw">$\dfrac{28}{60} - \dfrac{27}{60} = \dfrac{1}{60}$ (tổng số học sinh)</span></span>
+      <span class="ln">Số học sinh dự thi là: <span class="nw">$50 : \dfrac{1}{60} = 3000$ (học sinh)</span></span>
       <div class="tip"><span class="ln">Thử lại: số học sinh nữ lúc đầu là $3000 \times 45 : 100 = 1350$</span><span class="ln">Lúc sau: $1350 + 50 = 1400$ và $1400 : 3000 = \dfrac{7}{15}$ ✔</span></div>
       <div class="kq">Đáp số: 3000 học sinh.</div>
     </div></div>
@@ -378,13 +387,13 @@
       </div>
     </div></div>
     <div class="step"><button class="n">3</button><div class="b">
-      <span class="ln">Hiệu số phần bằng nhau là: $3 - 2 = 1$ (phần)</span>
+      <span class="ln">Hiệu số phần bằng nhau là: <span class="nw">$3 - 2 = 1$ (phần)</span></span>
       <span class="ln">1 phần ứng với 4 tuổi.</span>
-      <span class="ln">Tuổi con hiện nay là: $4 \times 3 = 12$ (tuổi)</span>
-      <span class="ln">Tuổi mẹ hiện nay là: $12 \times 3 = 36$ (tuổi)</span>
+      <span class="ln">Tuổi con hiện nay là: <span class="nw">$4 \times 3 = 12$ (tuổi)</span></span>
+      <span class="ln">Tuổi mẹ hiện nay là: <span class="nw">$12 \times 3 = 36$ (tuổi)</span></span>
     </div></div>
     <div class="step"><button class="n">4</button><div class="b">
-      <span class="ln">Mẹ hơn con số tuổi là: $36 - 12 = 24$ (tuổi)</span>
+      <span class="ln">Mẹ hơn con số tuổi là: <span class="nw">$36 - 12 = 24$ (tuổi)</span></span>
       <span class="ln">Khi tuổi mẹ gấp 2 lần tuổi con thì hiệu số tuổi đúng bằng tuổi con.</span>
       <span class="ln">Khi đó tuổi con là 24 tuổi.</span>
       <div class="tip"><span class="ln">Thử lại: bốn năm trước con 8 tuổi, mẹ 32 tuổi, $32 = 8 \times 4$ ✔</span><span class="ln">Khi con 24 tuổi thì mẹ 48 tuổi, $48 = 24 \times 2$ ✔</span></div>
@@ -414,7 +423,7 @@
   </div></details>
   <details class="lg"><summary>✏️ Lời giải</summary><div class="in">
     <div class="step"><button class="n">1</button><div class="b">
-      <span class="ln">Từ tầng 1 lên tầng 3, Cường đi qua số đoạn cầu thang là: $3 - 1 = 2$ (đoạn)</span>
+      <span class="ln">Từ tầng 1 lên tầng 3, Cường đi qua số đoạn cầu thang là: <span class="nw">$3 - 1 = 2$ (đoạn)</span></span>
       <div class="fig">
         <svg viewBox="0 0 300 250" width="260">
           <g stroke="#28222E" stroke-width="2">
@@ -434,11 +443,11 @@
       </div>
     </div></div>
     <div class="step"><button class="n">2</button><div class="b">
-      <span class="ln">Mỗi đoạn cầu thang có số bậc là: $42 : 2 = 21$ (bậc)</span>
+      <span class="ln">Mỗi đoạn cầu thang có số bậc là: <span class="nw">$42 : 2 = 21$ (bậc)</span></span>
     </div></div>
     <div class="step"><button class="n">3</button><div class="b">
-      <span class="ln">Từ tầng 3 lên tầng 5 có số đoạn cầu thang là: $5 - 3 = 2$ (đoạn)</span>
-      <span class="ln">Số bậc thang Cường phải đi thêm là: $21 \times 2 = 42$ (bậc)</span>
+      <span class="ln">Từ tầng 3 lên tầng 5 có số đoạn cầu thang là: <span class="nw">$5 - 3 = 2$ (đoạn)</span></span>
+      <span class="ln">Số bậc thang Cường phải đi thêm là: <span class="nw">$21 \times 2 = 42$ (bậc)</span></span>
       <div class="kq">Đáp số: 42 bậc thang.</div>
     </div></div>
   </div></details>
@@ -466,8 +475,8 @@
   </div></details>
   <details class="lg"><summary>✏️ Lời giải</summary><div class="in">
     <div class="step"><button class="n">1</button><div class="b">
-      <span class="ln">Chiều dài thực tế là: $10 \times 1000 = 10\,000$ (cm) $= 100$ (m)</span>
-      <span class="ln">Chiều rộng thực tế là: $8 \times 1000 = 8\,000$ (cm) $= 80$ (m)</span>
+      <span class="ln">Chiều dài thực tế là: <span class="nw">$10 \times 1000 = 10\,000$ (cm)</span> <span class="nw">$= 100$ (m)</span></span>
+      <span class="ln">Chiều rộng thực tế là: <span class="nw">$8 \times 1000 = 8\,000$ (cm)</span> <span class="nw">$= 80$ (m)</span></span>
       <div class="fig">
         <div class="flow">
           <div class="chip">10 cm × 8 cm<small>trên bản đồ</small></div>
@@ -477,7 +486,7 @@
       </div>
     </div></div>
     <div class="step"><button class="n">2</button><div class="b">
-      <span class="ln">Diện tích thực tế của mảnh đất là: $100 \times 80 = 8\,000$ (m²)</span>
+      <span class="ln">Diện tích thực tế của mảnh đất là: <span class="nw">$100 \times 80 = 8\,000$ (m²)</span></span>
       <div class="kq">Đáp án: D.</div>
     </div></div>
   </div></details>
@@ -519,7 +528,7 @@
     </div></div>
     <div class="step"><button class="n">2</button><div class="b">
       <span class="ln">Tam giác $BDC$ và tam giác $BDE$ có chung chiều cao hạ từ $B$ xuống đường thẳng $EC$, đáy $DC$ gấp 3 lần đáy $DE$.</span>
-      <span class="ln">Diện tích tam giác $BDC$ là: $10 \times 3 = 30$ (cm²)</span>
+      <span class="ln">Diện tích tam giác $BDC$ là: <span class="nw">$10 \times 3 = 30$ (cm²)</span></span>
       <div class="fig">
         <svg viewBox="0 0 360 280" width="320">
           <polygon points="23.3,63.3 100,110 80,250" fill="#FFF3B0"/>
@@ -538,10 +547,10 @@
     </div></div>
     <div class="step"><button class="n">3</button><div class="b">
       <span class="ln">Tam giác $ADC$ và tam giác $BDC$ có chung chiều cao hạ từ $C$ xuống đường thẳng $AB$, đáy $AD$ bằng một nửa đáy $DB$.</span>
-      <span class="ln">Diện tích tam giác $ADC$ là: $30 : 2 = 15$ (cm²)</span>
+      <span class="ln">Diện tích tam giác $ADC$ là: <span class="nw">$30 : 2 = 15$ (cm²)</span></span>
     </div></div>
     <div class="step"><button class="n">4</button><div class="b">
-      <span class="ln">Diện tích tam giác $ABC$ là: $30 + 15 = 45$ (cm²)</span>
+      <span class="ln">Diện tích tam giác $ABC$ là: <span class="nw">$30 + 15 = 45$ (cm²)</span></span>
       <div class="kq">Đáp số: 45 cm².</div>
     </div></div>
   </div></details>
@@ -570,11 +579,11 @@
   </div></details>
   <details class="lg"><summary>✏️ Lời giải</summary><div class="in">
     <div class="step"><button class="n">1</button><div class="b">
-      <span class="ln">Nửa chu vi hình chữ nhật là: $100 : 2 = 50$ (cm)</span>
-      <span class="ln">Chiều dài hình chữ nhật là: $50 - 20 = 30$ (cm)</span>
+      <span class="ln">Nửa chu vi hình chữ nhật là: <span class="nw">$100 : 2 = 50$ (cm)</span></span>
+      <span class="ln">Chiều dài hình chữ nhật là: <span class="nw">$50 - 20 = 30$ (cm)</span></span>
     </div></div>
     <div class="step"><button class="n">2</button><div class="b">
-      <span class="ln">Diện tích hình chữ nhật là: $30 \times 20 = 600$ (cm²)</span>
+      <span class="ln">Diện tích hình chữ nhật là: <span class="nw">$30 \times 20 = 600$ (cm²)</span></span>
       <div class="kq">Đáp án: D.</div>
     </div></div>
   </div></details>
@@ -602,7 +611,7 @@
   </div></details>
   <details class="lg"><summary>✏️ Lời giải</summary><div class="in">
     <div class="step"><button class="n">1</button><div class="b">
-      <span class="ln">Diện tích một mặt của hình lập phương là: $54 : 6 = 9$ (cm²)</span>
+      <span class="ln">Diện tích một mặt của hình lập phương là: <span class="nw">$54 : 6 = 9$ (cm²)</span></span>
     </div></div>
     <div class="step"><button class="n">2</button><div class="b">
       <span class="ln">Vì $3 \times 3 = 9$ nên cạnh của hình lập phương là 3 cm.</span>
@@ -619,7 +628,7 @@
       </div>
     </div></div>
     <div class="step"><button class="n">3</button><div class="b">
-      <span class="ln">Thể tích hình lập phương là: $3 \times 3 \times 3 = 27$ (cm³)</span>
+      <span class="ln">Thể tích hình lập phương là: <span class="nw">$3 \times 3 \times 3 = 27$ (cm³)</span></span>
       <div class="kq">Đáp án: B.</div>
     </div></div>
   </div></details>
@@ -649,10 +658,10 @@
   <details class="lg"><summary>✏️ Lời giải</summary><div class="in">
     <div class="step"><button class="n">1</button><div class="b">
       <span class="ln">Đổi cùng đơn vị: $2\text{ m} = 20\text{ dm}$; $\;1{,}5\text{ m} = 15\text{ dm}$.</span>
-      <span class="ln">Thể tích bể là: $20 \times 15 \times 12 = 3600$ (dm³) $= 3600$ (lít)</span>
+      <span class="ln">Thể tích bể là: <span class="nw">$20 \times 15 \times 12 = 3600$ (dm³)</span> <span class="nw">$= 3600$ (lít)</span></span>
     </div></div>
     <div class="step"><button class="n">2</button><div class="b">
-      <span class="ln">Phần bể còn trống chiếm: $100\% - 75\% = 25\%$ (thể tích bể)</span>
+      <span class="ln">Phần bể còn trống chiếm: <span class="nw">$100\% - 75\% = 25\%$ (thể tích bể)</span></span>
       <div class="fig">
         <svg viewBox="0 0 260 190" width="240">
           <polygon points="40,150 110,150 110,150 40,150" fill="none"/>
@@ -670,7 +679,7 @@
       </div>
     </div></div>
     <div class="step"><button class="n">3</button><div class="b">
-      <span class="ln">Số lít nước cần đổ thêm là: $3600 \times 25 : 100 = 900$ (lít)</span>
+      <span class="ln">Số lít nước cần đổ thêm là: <span class="nw">$3600 \times 25 : 100 = 900$ (lít)</span></span>
       <div class="kq">Đáp án: C.</div>
     </div></div>
   </div></details>
@@ -716,12 +725,27 @@
       var t = document.getElementById(a.getAttribute('href').slice(1));
       if (!t) return;
       e.preventDefault();
+      if (window.setNav) setNav(false);
       var nav = document.querySelector('nav');
       var off = (getComputedStyle(nav).position === 'sticky' ? nav.offsetHeight : 0) + 10;
       window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset - off, behavior: 'smooth' });
     });
   });
 </script>
+<script>
+(function(){
+  var nav = document.querySelector('nav'), tg = nav.querySelector('.nav-toggle');
+  window.setNav = function(open){
+    nav.classList.toggle('collapsed', !open);
+    tg.setAttribute('aria-expanded', open ? 'true' : 'false');
+    tg.textContent = open ? 'Thu gọn ▴' : '☰ Chọn câu ▾';
+    document.documentElement.style.setProperty('--navh', nav.offsetHeight + 'px');
+  };
+  tg.addEventListener('click', function(){ setNav(nav.classList.contains('collapsed')); });
+  setNav(false);
+})();
+</script>
+
 
 <!-- ======================= CÔNG CỤ VẼ CHÚ THÍCH ======================= -->
 <style>
