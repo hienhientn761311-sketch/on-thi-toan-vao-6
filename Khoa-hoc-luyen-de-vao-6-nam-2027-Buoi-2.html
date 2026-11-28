@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khóa học luyện đề vào 6 năm 2027 – Buổi 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+<style>
+  :root{
+    --white:#FFFFFF; --core:#1C581F; --signal:#5FBD18; --yellow:#FFDA0F;
+    --deep:#01350C; --leaf:#57AA19; --lime:#ADD93F; --mint:#CEEDCA; --ink:#28222E;
+    --muted:#5b5563; --mint-soft:#F3FAF1; --yellow-soft:#FFF8D6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--white);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.65}
+  header{background:linear-gradient(135deg,var(--deep) 0%,var(--core) 55%,var(--leaf) 100%);color:#fff;padding:38px 16px 32px;text-align:center;border-bottom:5px solid var(--signal)}
+  header h1{margin:0;font-size:clamp(26px,4.5vw,40px);font-weight:800;letter-spacing:.3px}
+  header p{margin:10px 0 0;color:var(--yellow);font-weight:700;letter-spacing:.5px}
+  nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--mint);padding:8px 12px;display:flex;flex-direction:column;gap:6px}
+  nav .nrow{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-items:center}
+  nav a.grp{background:var(--core);color:#fff;font-weight:700}
+  nav a.grp:hover{background:var(--deep);color:var(--yellow)}
+  nav a.num{min-width:34px;text-align:center;padding:5px 9px}
+  nav a{text-decoration:none;color:var(--core);font-weight:600;font-size:14px;padding:5px 12px;border-radius:999px;background:var(--mint)}
+  nav a:hover{background:var(--core);color:#fff}
+  button.pill{font:inherit;font-size:14px;font-weight:700;border:2px solid var(--core);background:#fff;color:var(--core);border-radius:999px;padding:4px 12px;cursor:pointer}
+  button.pill:hover{background:var(--core);color:var(--yellow)}
+  main{max-width:940px;margin:0 auto;padding:24px 16px 60px}
+  .part{background:#fff;border-radius:16px;padding:20px 22px;margin:0 0 26px;border:2px solid var(--mint);border-left:6px solid var(--core)}
+  .part h2{margin:0 0 4px;color:var(--core);font-size:clamp(21px,3.2vw,27px)}
+  .part .src{margin:0;color:var(--muted)}
+  .q{background:#fff;border-radius:16px;border:2px solid var(--mint);margin:0 0 26px;overflow:hidden;scroll-margin-top:64px;box-shadow:0 2px 12px rgba(28,88,31,.07)}
+  .q-head{display:flex;align-items:center;gap:12px;padding:14px 20px;background:linear-gradient(90deg,var(--deep),var(--core));color:#fff}
+  .q-head .no{background:var(--yellow);color:var(--ink);font-weight:800;border-radius:10px;padding:2px 12px;font-size:16px}
+  .q-head .tag{font-size:14px;color:var(--lime);font-weight:600}
+  .de{padding:16px 20px 6px}
+  .de p{margin:0 0 10px}
+  details{margin:0 20px 14px;border-radius:12px;border:2px solid var(--c);background:var(--cb)}
+  details>summary{cursor:pointer;list-style:none;padding:10px 14px;font-weight:700;color:var(--ct);display:flex;align-items:center;gap:8px}
+  details>summary::-webkit-details-marker{display:none}
+  details>summary::after{content:"▸ Mở";margin-left:auto;font-size:13px;font-weight:600;opacity:.8}
+  details[open]>summary::after{content:"▾ Thu gọn"}
+  details .in{padding:0 16px 14px}
+  details.kt{--c:var(--leaf);--cb:var(--mint);--ct:var(--deep)}
+  details.lg{--c:var(--core);--cb:var(--mint-soft);--ct:var(--core)}
+  details.ls{--c:var(--yellow);--cb:var(--yellow-soft);--ct:var(--ink)}
+  .in ul{margin:6px 0;padding-left:22px}
+  .in li{margin:4px 0}
+  .in li::marker{color:var(--leaf)}
+
+  /* Từng bước lời giải: bấm số để hiện */
+  .ctl{display:flex;gap:6px;justify-content:flex-end;margin:0 0 6px}
+  .ctl button{font:inherit;font-size:13px;font-weight:600;border:1.5px solid var(--core);background:#fff;color:var(--core);border-radius:999px;padding:2px 10px;cursor:pointer}
+  .ctl button:hover{background:var(--core);color:var(--yellow)}
+  .step{display:grid;grid-template-columns:40px 1fr;gap:8px;margin:10px 0;align-items:start}
+  .step>button.n{width:32px;height:32px;border-radius:50%;border:2.5px solid var(--signal);background:#fff;color:var(--core);font:inherit;font-weight:800;font-size:15px;cursor:pointer;display:grid;place-items:center;transition:transform .15s}
+  .step>button.n:hover{transform:scale(1.12)}
+  .step.show>button.n{background:var(--core);border-color:var(--core);color:var(--yellow)}
+  .step:not(.show)>button.n{animation:nhay 1.6s ease-in-out infinite}
+  @keyframes nhay{0%,100%{box-shadow:0 0 0 0 rgba(95,189,24,.55)}50%{box-shadow:0 0 0 7px rgba(95,189,24,0)}}
+  .step .b{min-width:0}
+  .step .ph{color:var(--muted);font-style:italic;font-size:15px;padding-top:4px;border-bottom:2px dashed var(--lime);cursor:pointer}
+  .step:not(.show) .b{display:none}
+  .step.show .ph{display:none}
+  .step.show .b{animation:hien .35s ease-out}
+  @keyframes hien{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .ln{display:block;margin:3px 0}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 24px;margin:4px 0 10px}
+  .ln[style*="overflow-x"] .katex{white-space:nowrap;font-size:1.05em}
+
+  .fig{background:#fff;border:1.5px solid var(--mint);border-radius:12px;padding:10px;margin:10px 0;text-align:center}
+  .fig svg{max-width:100%;height:auto}
+  .fig .cap{font-size:14px;color:var(--muted);margin-top:4px}
+  .kq{background:var(--core);color:var(--yellow);border-radius:10px;padding:8px 14px;margin-top:10px;font-weight:800}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+  .chip{background:#fff;border:2px solid var(--core);border-radius:10px;padding:6px 12px;font-weight:700;text-align:center;color:var(--core)}
+  .chip small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+  .arrow{color:var(--core);font-weight:800}
+  .card{display:inline-block;border:2px solid var(--core);border-radius:8px;padding:4px 10px;font-weight:800;font-size:20px;background:var(--yellow-soft);color:var(--core);margin:0 2px}
+  .nums{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+  .nums span{width:38px;height:38px;display:grid;place-items:center;border-radius:8px;border:2px solid var(--leaf);background:#fff;font-weight:700;color:var(--core)}
+  .nums span.x{border-color:var(--ink);color:var(--ink);text-decoration:line-through;background:var(--yellow-soft)}
+  table.t{border-collapse:collapse;width:100%;background:#fff;font-size:15px;margin:8px 0}
+  table.t th,table.t td{border:1px solid var(--mint);padding:6px 8px;text-align:center}
+  table.t th{background:var(--core);color:#fff}
+  .tip{background:#fff;border-left:5px solid var(--signal);border-radius:8px;padding:8px 12px;margin:10px 0;font-size:15.5px}
+  .table-wrap{overflow-x:auto}
+  .du{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+  .du>span{border:1.5px solid var(--mint);border-radius:8px;padding:4px 6px;background:var(--mint-soft)}
+  .soon{text-align:center;color:var(--muted);padding:26px 10px;border:2px dashed var(--mint);border-radius:14px}
+  svg text{font-family:"Be Vietnam Pro","Segoe UI",Arial,sans-serif}
+  @media (max-width:700px){ nav{position:static} }
+  @media (max-width:600px){ body{font-size:16px} .de,.q-head{padding-left:14px;padding-right:14px} details{margin-left:12px;margin-right:12px} }
+  @media print{
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    nav,.ctl{display:none} .q{box-shadow:none}
+    details>summary::after{display:none}
+    .step .b{display:block!important} .step .ph{display:none!important}
+    .step>button.n{animation:none;background:var(--core);color:var(--yellow)}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>KHÓA HỌC LUYỆN ĐỀ VÀO 6 NĂM 2027</h1>
+  <p>Môn Toán · Buổi 2</p>
+</header>
+
+<nav>
+  <div class="nrow">
+    <a class="grp" href="#p1">Phần 1 · Lương Thế Vinh</a>
+    <a class="num" href="#c1" title="Câu 1">1</a><a class="num" href="#c2" title="Câu 2">2</a><a class="num" href="#c3" title="Câu 3">3</a><a class="num" href="#c4" title="Câu 4">4</a><a class="num" href="#c5" title="Câu 5">5</a><a class="num" href="#c6" title="Câu 6">6</a><a class="num" href="#c7" title="Câu 7">7</a><a class="num" href="#c8" title="Câu 8">8</a><a class="num" href="#c9" title="Câu 9">9</a><a class="num" href="#c10" title="Câu 10">10</a><a class="num" href="#c11" title="Câu 11">11</a><a class="num" href="#c12" title="Câu 12">12</a>
+  </div>
+  <div class="nrow">
+    <button type="button" class="pill" onclick="toggleAll(true)">Mở tất cả</button>
+    <button type="button" class="pill" onclick="toggleAll(false)">Thu gọn tất cả</button>
+  </div>
+</nav>
+
+<main>
+
+<section class="part" id="p1">
+  <h2>PHẦN 1. Đề thi khảo sát năng lực vào 6 môn Toán – Trường THCS Lương Thế Vinh năm 2025</h2>
+  <p class="src">Các câu được đánh số theo đúng thứ tự trong đề thi. Câu 2, 6, 7, 9 là tự luận; các câu còn lại là trắc nghiệm. Trong phần Lời giải, bấm vào từng số 1, 2, 3, … để hiện lần lượt từng bước.</p>
+</section>
+
+<!-- ======================= CÂU 1 ======================= -->
+<article class="q" id="c1">
+  <div class="q-head"><span class="no">Câu 1</span><span class="tag">Tìm một số biết giá trị một phân số của nó</span></div>
+  <div class="de">
+    <p>Một lớp có $\dfrac{2}{3}$ số học sinh là nữ, còn lại là 11 học sinh nam. Số học sinh của lớp đó là:</p>
+    <div class="opts"><span><b>A.</b> 33 học sinh</span><span><b>B.</b> 22 học sinh</span><span><b>C.</b> 32 học sinh</span><span><b>D.</b> 30 học sinh</span></div>
+  </div>
+  <details class="kt"><summary>📗 Kiến thức cần nhớ</summary><div class="in">
+    <ul>
+      <li>Coi số học sinh cả lớp là 1 (hoặc là 3 phần bằng nhau).</li>
+      <li>Tìm một số biết giá trị một phần của nó: lấy giá trị đó nhân với số phần.</li>
+    </ul>
+  </div></details>
+  <details class="lg"><summary>✏️ Lời giải</summary><div class="in">
+    <div class="step"><button class="n">1</button><div class="b">
+      <span class="ln">Coi số học sinh cả lớp là 3 phần bằng nhau thì số học sinh nữ là 2 phần.</span>
+      <span class="ln">Số học sinh nam chiếm: $3 - 2 = 1$ (phần)</span>
+      <div class="fig">
+        <svg viewBox="0 0 440 110" width="440">
+          <text x="8" y="50" font-size="15" font-weight="700" fill="#1C581F">Cả lớp:</text>
+          <line x1="100" y1="45" x2="400" y2="45" stroke="#1C581F" stroke-width="3"/>
+          <g stroke="#28222E" stroke-width="2"><line x1="100" y1="37" x2="100" y2="53"/><line x1="200" y1="37" x2="200" y2="53"/><line x1="300" y1="37" x2="300" y2="53"/><line x1="400" y1="37" x2="400" y2="53"/></g>
+          <path d="M100,32 Q100,22 112,22 L188,22 Q200,22 200,12 Q200,22 212,22 L288,22 Q300,22 300,32" fill="none" stroke="#57AA19" stroke-width="2"/>
+          <text x="200" y="9" font-size="13.5" text-anchor="middle" font-weight="700" fill="#1C581F">Nữ: 2 phần</text>
+          <path d="M300,58 Q300,68 312,68 L338,68 Q350,68 350,78 Q350,68 362,68 L388,68 Q400,68 400,58" fill="none" stroke="#57AA19" stroke-width="2"/>
+          <text x="350" y="98" font-size="13.5" text-anchor="middle" font-weight="700" fill="#1C581F">Nam: 11 bạn</text>
+        </svg>
+      </div>
+    </div></div>
+    <div class="step"><button class="n">2</button><div class="b">
+      <span class="ln">1 phần ứng với 11 học sinh.</span>
+      <span class="ln">Số học sinh của lớp đó là: $11 \times 3 = 33$ (học sinh)</span>
+      <div class="kq">Đáp án: A.</div>
+    </div></div>
+  </div></details>
+  <details class="ls"><summary>⚠️ Những lỗi sai thường gặp</summary><div class="in">
+    <ul>
+      <li>Coi 11 bạn nam là $\dfrac{2}{3}$ số học sinh, tính được $11 : 2 \times 3$ không ra số tự nhiên.</li>
+      <li>Tìm ra số học sinh nữ là 22 rồi chọn luôn B mà quên cộng thêm số học sinh nam.</li>
+    </ul>
+  </div></details>
+</article>
+
+<!-- ======================= CÂU 2 ======================= -->
+<article class="q" id="c2">
+  <div class="q-head"><span class="no">Câu 2</span><span class="tag">Tự luận – Tỉ số phần trăm</span></div>
+  <div class="de">
+    <p>Số học sinh dự thi vào lớp 6 Trường Lương Thế Vinh có 45% là nữ. Nếu thêm 50 học sinh nữ đồng thời bớt đi 50 học sinh nam thì số học sinh nữ bằng $\dfrac{7}{15}$ tổng số học sinh. Tính số học sinh dự thi.</p>
+  </div>
+  <details class="kt"><summary>📗 Kiến thức cần nhớ</summary><div class="in">
+    <ul>
+      <li>Thêm 50 bạn này, bớt 50 bạn kia thì <b>tổng số học sinh không đổi</b>, nên có thể so sánh các phân số của cùng một tổng.</li>
+      <li>Đổi phần trăm và phân số về cùng mẫu số để so sánh: $45\% = \dfrac{45}{100}$.</li>
+      <li>Tìm một số biết giá trị một phân số của nó: lấy giá trị đó chia cho phân số.</li>
+    </ul>
+  </div></details>
+  <details class="lg"><summary>✏️ Lời giải</summary><div class="in">
+    <div class="step"><button class="n">1</button><div class="b">
+      <span class="ln">Thêm 50 học sinh nữ và bớt 50 học sinh nam nên tổng số học sinh không thay đổi.</span>
+      <span class="ln">Số học sinh nữ tăng thêm 50 bạn.</span>
+    </div></div>
+    <div class="step"><button class="n">2</button><div class="b">
+      <span class="ln">Lúc đầu số học sinh nữ chiếm: $45\% = \dfrac{45}{100} = \dfrac{9}{20}$ (tổng số học sinh)</span>
+      <span class="ln">Lúc sau số học sinh nữ chiếm $\dfrac{7}{15}$ tổng số học sinh.</span>
+      <div class="fig">
+        <div class="flow">
+          <div class="chip">$\dfrac{9}{20} = \dfrac{27}{60}$<small>Nữ lúc đầu</small></div>
+          <span class="arrow">→ thêm 50 bạn →</span>
+          <div class="chip">$\dfrac{7}{15} = \dfrac{28}{60}$<small>Nữ lúc sau</small></div>
+        </div>
+        <div class="cap">Coi tổng số học sinh là 60 phần bằng nhau: số nữ tăng từ 27 phần lên 28 phần.</div>
+      </div>
+    </div></div>
+    <div class="step"><button class="n">3</button><div class="b">
+      <span class="ln">50 học sinh nữ thêm vào ứng với: $\dfrac{28}{60} - \dfrac{27}{60} = \dfrac{1}{60}$ (tổng số học sinh)</span>
+      <span class="ln">Số học sinh dự thi là: $50 : \dfrac{1}{60} = 3000$ (học sinh)</span>
+      <div class="tip"><span class="ln">Thử lại: số học sinh nữ lúc đầu là $3000 \times 45 : 100 = 1350$</span><span class="ln">Lúc sau: $1350 + 50 = 1400$ và $1400 : 3000 = \dfrac{7}{15}$ ✔</span></div>
+      <div class="kq">Đáp số: 3000 học sinh.</div>
+    </div></div>
+  </div></details>
+  <details class="ls"><summary>⚠️ Những lỗi sai thường gặp</summary><div class="in">
+    <ul>
+      <li>Nghĩ tổng số học sinh thay đổi (cộng thêm 50 hoặc bớt đi 50) nên không so sánh được hai phân số.</li>
+      <li>Trừ trực tiếp $\dfrac{7}{15} - 45\%$ mà không đổi về cùng dạng phân số.</li>
+      <li>Lấy $50 \times \dfrac{1}{60}$ thay vì $50 : \dfrac{1}{60}$.</li>
+    </ul>
+  </div></details>
+</article>
+
+<!-- ======================= CÂU 3 ======================= -->
+<article class="q" id="c3">
+  <div class="q-head"><span class="no">Câu 3</span><span class="tag">Dấu hiệu chia hết cho 5</span></div>
+  <div class="de">
+    <p>Cho các số: 90; 105; 36; 1990; 115; 2022; 2345; 2011; 1989. Số các số chia hết cho 5 trong các số trên là:</p>
+    <div class="opts"><span><b>A.</b> 4</span><span><b>B.</b> 5</span><span><b>C.</b> 6</span><span><b>D.</b> 3</span></div>
+  </div>
+  <details class="kt"><summary>📗 Kiến thức cần nhớ</summary><div class="in">
+    <ul>
+      <li><b>Dấu hiệu chia hết cho 5:</b> các số có chữ số tận cùng là 0 hoặc 5 thì chia hết cho 5.</li>
+    </ul>
+  </div></details>
+  <details class="lg"><summary>✏️ Lời giải</summary><div class="in">
+    <div class="step"><button class="n">1</button><div class="b">
+      <span class="ln">Xét chữ số tận cùng của từng số (ô xanh: tận cùng là 0 hoặc 5):</span>
+      <div class="fig">
+        <div class="nums" style="gap:8px">
+          <span style="width:auto;padding:0 10px;background:#CEEDCA">90</span><span style="width:auto;padding:0 10px;background:#CEEDCA">105</span><span style="width:auto;padding:0 10px">36</span>
+          <span style="width:auto;padding:0 10px;background:#CEEDCA">1990</span><span style="width:auto;padding:0 10px;background:#CEEDCA">115</span><span style="width:auto;padding:0 10px">2022</span>
+          <span style="width:auto;padding:0 10px;background:#CEEDCA">2345</span><span style="width:auto;padding:0 10px">2011</span><span style="width:auto;padding:0 10px">1989</span>
+        </div>
+      </div>
+    </div></div>
+    <div class="step"><button class="n">2</button><div class="b">
+      <span class="ln">Các số chia hết cho 5 là: 90; 105; 1990; 115; 2345.</span>
+      <span class="ln">Có tất cả 5 số.</span>
+      <div class="kq">Đáp án: B.</div>
+    </div></div>
+  </div></details>
+  <details class="ls"><summary>⚠️ Những lỗi sai thường gặp</summary><div class="in">
+    <ul>
+      <li>Chỉ đếm các số tận cùng là 5 (ra 3) hoặc chỉ đếm các số tận cùng là 0 (ra 2).</li>
+      <li>Nhầm với dấu hiệu chia hết cho 2, 3 hoặc 9.</li>
+    </ul>
+  </div></details>
+</article>
+
+<!-- ======================= CÂU 4 ======================= -->
+<article class="q" id="c4">
+  <div class="q-head"><span class="no">Câu 4</span><span class="tag">So sánh phân số</span></div>
+  <div class="de">
+    <p>Cho các số: $\dfrac{9}{10};\ \dfrac{7}{8};\ \dfrac{4}{3}$. Sắp xếp các số trên theo thứ tự từ bé đến lớn ta được:</p>
+    <div class="opts"><span><b>A.</b> $\dfrac{9}{10};\ \dfrac{7}{8};\ \dfrac{4}{3}$</span><span><b>B.</b> $\dfrac{7}{8};\ \dfrac{9}{10};\ \dfrac{4}{3}$</span><span><b>C.</b> $\dfrac{7}{8};\ \dfrac{4}{3};\ \dfrac{9}{10}$</span><span><b>D.</b> $\dfrac{4}{3};\ \dfrac{9}{10};\ \dfrac{7}{8}$</span></div>
+  </div>
+  <details class="kt"><summary>📗 Kiến thức cần nhớ</summary><div class="in">
+    <ul>
+      <li>Phân số có tử số lớn hơn mẫu số thì lớn hơn 1; phân số có tử số bé hơn mẫu số thì bé hơn 1.</li>
+      <li><b>So sánh phần bù với 1:</b> hai phân số bé hơn 1, phân số nào “thiếu” ít hơn để bằng 1 thì phân số đó lớn hơn.</li>
+      <li>Hai phân số cùng tử số 1: phân số nào có mẫu số lớn hơn thì bé hơn. Ví dụ $\dfrac{1}{10} &lt; \dfrac{1}{8}$.</li>
+    </ul>
+  </div></details>
+  <details class="lg"><summary>✏️ Lời giải</summary><div class="in">
+    <div class="step"><button class="n">1</button><div class="b">
+      <span class="ln">$\dfrac{4}{3}$ có tử số lớn hơn mẫu số nên $\dfrac{4}{3} &gt; 1$.</span>
+      <span class="ln">$\dfrac{9}{10}$ và $\dfrac{7}{8}$ đều có tử số bé hơn mẫu số nên đều bé hơn 1.</span>
+      <span class="ln">Vậy $\dfrac{4}{3}$ là số lớn nhất.</span>
+    </div></div>
+    <div class="step"><button class="n">2</button><div class="b">
+      <span class="ln">So sánh phần bù với 1:</span>
+      <span class="ln">$1 - \dfrac{9}{10} = \dfrac{1}{10}$</span>
+      <span class="ln">$1 - \dfrac{7}{8} = \dfrac{1}{8}$</span>
+      <div class="fig">
+        <svg viewBox="0 0 480 150" width="480">
+          <text x="8" y="34" font-size="15" font-weight="700" fill="#1C581F">9/10</text>
+          <rect x="70" y="18" width="324" height="24" rx="3" fill="#1C581F"/>
+          <rect x="396" y="18" width="36" height="24" rx="3" fill="#FFF3B0" stroke="#28222E" stroke-dasharray="4 3"/>
+          <text x="440" y="35" font-size="13" fill="#28222E">thiếu 1/10</text>
+          <text x="8" y="84" font-size="15" font-weight="700" fill="#1C581F">7/8</text>
+          <rect x="70" y="68" width="315" height="24" rx="3" fill="#57AA19"/>
+          <rect x="387" y="68" width="45" height="24" rx="3" fill="#FFF3B0" stroke="#28222E" stroke-dasharray="4 3"/>
+          <text x="440" y="85" font-size="13" fill="#28222E">thiếu 1/8</text>
+          <line x1="432" y1="8" x2="432" y2="104" stroke="#28222E" stroke-width="1.5"/>
+          <text x="432" y="122" font-size="13" text-anchor="middle" fill="#28222E" font-weight="700">1</text>
+          <text x="70" y="122" font-size="13" text-anchor="middle" fill="#28222E">0</text>
+          <text x="250" y="142" font-size="12.5" text-anchor="middle" fill="#5b5563">Mỗi thanh dài bằng 1 đơn vị; phần vàng là phần còn thiếu để bằng 1</text>
+        </svg>
+      </div>
+    </div></div>
+    <div class="step"><button class="n">3</button><div class="b">
+      <span class="ln">Vì $\dfrac{1}{10} &lt; \dfrac{1}{8}$ nên $\dfrac{9}{10}$ thiếu ít hơn, do đó $\dfrac{9}{10} &gt; \dfrac{7}{8}$.</span>
+      <span class="ln">Thứ tự từ bé đến lớn: $\dfrac{7}{8};\ \dfrac{9}{10};\ \dfrac{4}{3}$.</span>
+      <div class="kq">Đáp án: B.</div>
+    </div></div>
+  </div></details>
+  <details class="ls"><summary>⚠️ Những lỗi sai thường gặp</summary><div class="in">
+    <ul>
+      <li>So sánh theo tử số hoặc mẫu số riêng lẻ (thấy 9 &gt; 7 nên cho $\dfrac{9}{10}$ lớn hơn mà không giải thích, hoặc thấy mẫu 10 &gt; 8 nên cho $\dfrac{9}{10}$ bé hơn).</li>
+      <li>Đọc nhầm yêu cầu, sắp xếp từ lớn đến bé nên chọn D.</li>
+    </ul>
+  </div></details>
+</article>
+
+<!-- ======================= CÂU 5 ======================= -->
+<article class="q" id="c5">
+  <div class="q-head"><span class="no">Câu 5</span><span class="tag">Trung bình cộng</span></div>
+  <div class="de">
+    <p>Trung bình cộng của hai số bằng 21,35. Biết một trong hai số bằng 22,1 thì số còn lại bằng:</p>
+    <div class="opts"><span><b>A.</b> 20,4</span><span><b>B.</b> 20,2</span><span><b>C.</b> 20,6</span><span><b>D.</b> 20,8</span></div>
+  </div>
+  <details class="kt"><summary>📗 Kiến thức cần nhớ</summary><div class="in">
+    <ul>
+      <li>Trung bình cộng = Tổng các số : Số các số hạng.</li>
+      <li>Suy ra: Tổng các số = Trung bình cộng × Số các số hạng.</li>
+    </ul>
+  </div></details>
+  <details class="lg"><summary>✏️ Lời giải</summary><div class="in">
+    <div class="step"><button class="n">1</button><div class="b">
+      <span class="ln">Tổng của hai số là: $21{,}35 \times 2 = 42{,}7$</span>
+    </div></div>
+    <div class="step"><button class="n">2</button><div class="b">
+      <span class="ln">Số còn lại là: $42{,}7 - 22{,}1 = 20{,}6$</span>
+      <div class="tip">Thử lại: $(22{,}1 + 20{,}6) : 2 = 21{,}35$ ✔</div>
+      <div class="kq">Đáp án: C.</div>
+    </div></div>
+  </div></details>
+  <details class="ls"><summary>⚠️ Những lỗi sai thường gặp</summary><div class="in">
+    <ul>
+      <li>Quên bước tìm tổng, lấy trung bình cộng trừ đi số đã biết: $22{,}1 - 21{,}35 = 0{,}75$ rồi không biết làm tiếp.</li>
+      <li>Đặt tính sai hàng khi trừ số thập phân $42{,}7 - 22{,}1$.</li>
+    </ul>
+  </div></details>
+</article>
+
+<!-- ======================= CÂU 6 ======================= -->
+<article class="q" id="c6">
+  <div class="q-head"><span class="no">Câu 6</span><span class="tag">Tự luận – Bài toán tuổi</span></div>
+  <div class="de">
+    <p>Hiện nay tuổi mẹ gấp 3 lần tuổi con, còn bốn năm trước tuổi mẹ gấp 4 lần tuổi con. Hỏi khi tuổi mẹ gấp 2 lần tuổi con thì con bao nhiêu tuổi?</p>
+  </div>
+  <details class="kt"><summary>📗 Kiến thức cần nhớ</summary><div class="in">
+    <ul>
+      <li><b>Hiệu số tuổi của hai người không thay đổi</b> theo thời gian.</li>
+      <li>Mẹ gấp 3 lần con thì hiệu số tuổi bằng 2 lần tuổi con; mẹ gấp 4 lần con thì hiệu bằng 3 lần tuổi con; mẹ gấp 2 lần con thì hiệu bằng đúng tuổi con.</li>
+      <li>Bài toán hiệu – tỉ: Giá trị 1 phần = Hiệu : Hiệu số phần.</li>
+    </ul>
+  </div></details>
+  <details class="lg"><summary>✏️ Lời giải</summary><div class="in">
+    <div class="step"><button class="n">1</button><div class="b">
+      <span class="ln">Hiện nay tuổi mẹ gấp 3 lần tuổi con nên hiệu số tuổi bằng 2 lần tuổi con hiện nay.</span>
+      <span class="ln">Bốn năm trước tuổi mẹ gấp 4 lần tuổi con nên hiệu số tuổi bằng 3 lần tuổi con lúc đó.</span>
+      <span class="ln">Hiệu số tuổi không đổi nên: 2 lần tuổi con hiện nay = 3 lần tuổi con bốn năm trước.</span>
+    </div></div>
+    <div class="step"><button class="n">2</button><div class="b">
+      <span class="ln">Vậy nếu tuổi con hiện nay là 3 phần thì tuổi con bốn năm trước là 2 phần. Ta có sơ đồ:</span>
+      <div class="fig">
+        <svg viewBox="0 0 460 140" width="460">
+          <text x="8" y="45" font-size="14" font-weight="700" fill="#1C581F">Con hiện nay:</text>
+          <text x="8" y="95" font-size="14" font-weight="700" fill="#1C581F">Con 4 năm trước:</text>
+          <line x1="140" y1="40" x2="380" y2="40" stroke="#1C581F" stroke-width="3"/>
+          <g stroke="#28222E" stroke-width="2"><line x1="140" y1="32" x2="140" y2="48"/><line x1="220" y1="32" x2="220" y2="48"/><line x1="300" y1="32" x2="300" y2="48"/><line x1="380" y1="32" x2="380" y2="48"/></g>
+          <line x1="140" y1="90" x2="300" y2="90" stroke="#5FBD18" stroke-width="3"/>
+          <g stroke="#28222E" stroke-width="2"><line x1="140" y1="82" x2="140" y2="98"/><line x1="220" y1="82" x2="220" y2="98"/><line x1="300" y1="82" x2="300" y2="98"/></g>
+          <line x1="300" y1="48" x2="300" y2="82" stroke="#57AA19" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <path d="M300,104 Q300,114 312,114 L328,114 Q340,114 340,124 Q340,114 352,114 L368,114 Q380,114 380,104" fill="none" stroke="#57AA19" stroke-width="2"/>
+          <text x="340" y="137" font-size="14" font-weight="700" text-anchor="middle" fill="#01350C">4 tuổi</text>
+        </svg>
+      </div>
+    </div></div>
+    <div class="step"><button class="n">3</button><div class="b">
+      <span class="ln">Hiệu số phần bằng nhau là: $3 - 2 = 1$ (phần)</span>
+      <span class="ln">1 phần ứng với 4 tuổi.</span>
+      <span class="ln">Tuổi con hiện nay là: $4 \times 3 = 12$ (tuổi)</span>
+      <span class="ln">Tuổi mẹ hiện nay là: $12 \times 3 = 36$ (tuổi)</span>
+    </div></div>
+    <div class="step"><button class="n">4</button><div class="b">
+      <span class="ln">Mẹ hơn con số tuổi là: $36 - 12 = 24$ (tuổi)</span>
+      <span class="ln">Khi tuổi mẹ gấp 2 lần tuổi con thì hiệu số tuổi đúng bằng tuổi con.</span>
+      <span class="ln">Khi đó tuổi con là 24 tuổi.</span>
+      <div class="tip"><span class="ln">Thử lại: bốn năm trước con 8 tuổi, mẹ 32 tuổi, $32 = 8 \times 4$ ✔</span><span class="ln">Khi con 24 tuổi thì mẹ 48 tuổi, $48 = 24 \times 2$ ✔</span></div>
+      <div class="kq">Đáp số: 24 tuổi.</div>
+    </div></div>
+  </div></details>
+  <details class="ls"><summary>⚠️ Những lỗi sai thường gặp</summary><div class="in">
+    <ul>
+      <li>Coi “phần” ở hai thời điểm là như nhau (con hiện nay 1 phần, con 4 năm trước cũng 1 phần) nên lập sai sơ đồ.</li>
+      <li>Trả lời tuổi con hiện nay (12 tuổi) thay vì tuổi con khi mẹ gấp 2 lần con.</li>
+      <li>Nghĩ “mẹ gấp 2 lần con” đã xảy ra trong quá khứ; thực ra hiệu 24 tuổi bằng tuổi con nên đó là chuyện của 12 năm sau.</li>
+    </ul>
+  </div></details>
+</article>
+
+<!-- ======================= CÂU 7 ======================= -->
+<article class="q" id="c7">
+  <div class="q-head"><span class="no">Câu 7</span><span class="tag">Tự luận – Bài toán thực tế</span></div>
+  <div class="de">
+    <p>Bạn Cường đã đi qua 42 bậc thang để từ tầng 1 lên tầng 3 một ngôi nhà. Hỏi nếu Cường muốn đi tiếp lên tầng 5 ngôi nhà đó thì phải đi thêm bao nhiêu bậc thang nữa? (Biết số bậc thang giữa các tầng là như nhau).</p>
+  </div>
+  <details class="kt"><summary>📗 Kiến thức cần nhớ</summary><div class="in">
+    <ul>
+      <li>Đi từ tầng $a$ lên tầng $b$ thì phải đi qua $b - a$ đoạn cầu thang (không phải $b$ đoạn).</li>
+      <li>Giống bài toán “trồng cây hai đầu”: số khoảng = số tầng phải lên thêm.</li>
+    </ul>
+  </div></details>
+  <details class="lg"><summary>✏️ Lời giải</summary><div class="in">
+    <div class="step"><button class="n">1</button><div class="b">
+      <span class="ln">Từ tầng 1 lên tầng 3, Cường đi qua số đoạn cầu thang là: $3 - 1 = 2$ (đoạn)</span>
+      <div class="fig">
+        <svg viewBox="0 0 300 250" width="260">
+          <g stroke="#28222E" stroke-width="2">
+            <line x1="58" y1="230" x2="270" y2="230"/><line x1="58" y1="180" x2="270" y2="180"/><line x1="58" y1="130" x2="270" y2="130"/>
+            <line x1="58" y1="80" x2="270" y2="80"/><line x1="58" y1="30" x2="270" y2="30"/>
+          </g>
+          <g font-size="13" font-weight="700" fill="#28222E"><text x="2" y="234">Tầng 1</text><text x="2" y="184">Tầng 2</text><text x="2" y="134">Tầng 3</text><text x="2" y="84">Tầng 4</text><text x="2" y="34">Tầng 5</text></g>
+          <g fill="none" stroke-width="3">
+            <polyline stroke="#1C581F" points="90,230 90,220 100,220 100,210 110,210 110,200 120,200 120,190 130,190 130,180"/>
+            <polyline stroke="#1C581F" points="130,180 130,170 140,170 140,160 150,160 150,150 160,150 160,140 170,140 170,130"/>
+            <polyline stroke="#57AA19" stroke-dasharray="4 3" points="170,130 170,120 180,120 180,110 190,110 190,100 200,100 200,90 210,90 210,80"/>
+            <polyline stroke="#57AA19" stroke-dasharray="4 3" points="210,80 210,70 220,70 220,60 230,60 230,50 240,50 240,40 250,40 250,30"/>
+          </g>
+          <g font-size="15" font-weight="800"><text x="66" y="210" fill="#1C581F">?</text><text x="106" y="160" fill="#1C581F">?</text><text x="214" y="114" fill="#1C581F">?</text><text x="254" y="64" fill="#1C581F">?</text></g>
+        </svg>
+        <div class="cap">Nét đậm: đã đi (2 đoạn = 42 bậc). Nét đứt: còn phải đi (2 đoạn).</div>
+      </div>
+    </div></div>
+    <div class="step"><button class="n">2</button><div class="b">
+      <span class="ln">Mỗi đoạn cầu thang có số bậc là: $42 : 2 = 21$ (bậc)</span>
+    </div></div>
+    <div class="step"><button class="n">3</button><div class="b">
+      <span class="ln">Từ tầng 3 lên tầng 5 có số đoạn cầu thang là: $5 - 3 = 2$ (đoạn)</span>
+      <span class="ln">Số bậc thang Cường phải đi thêm là: $21 \times 2 = 42$ (bậc)</span>
+      <div class="kq">Đáp số: 42 bậc thang.</div>
+    </div></div>
+  </div></details>
+  <details class="ls"><summary>⚠️ Những lỗi sai thường gặp</summary><div class="in">
+    <ul>
+      <li>Nghĩ từ tầng 1 lên tầng 3 là 3 đoạn cầu thang nên mỗi đoạn $42 : 3 = 14$ bậc, rồi trả lời $14 \times 2 = 28$ bậc.</li>
+      <li>Tính số bậc từ tầng 1 lên tầng 5 ($21 \times 4 = 84$) mà quên đề hỏi số bậc phải đi <b>thêm</b>.</li>
+    </ul>
+  </div></details>
+</article>
+
+<!-- ======================= CÂU 8 ======================= -->
+<article class="q" id="c8">
+  <div class="q-head"><span class="no">Câu 8</span><span class="tag">Tỉ lệ bản đồ</span></div>
+  <div class="de">
+    <p>Trên bản đồ tỉ lệ 1 : 1000, một mảnh đất hình chữ nhật có chiều dài là 10 cm, chiều rộng là 8 cm thì trong thực tế mảnh đất đó có diện tích là:</p>
+    <div class="opts"><span><b>A.</b> $800\text{ cm}^2$</span><span><b>B.</b> $800\text{ m}^2$</span><span><b>C.</b> $8\,000\text{ cm}^2$</span><span><b>D.</b> $8\,000\text{ m}^2$</span></div>
+  </div>
+  <details class="kt"><summary>📗 Kiến thức cần nhớ</summary><div class="in">
+    <ul>
+      <li><b>Tỉ lệ bản đồ 1 : 1000:</b> 1 cm trên bản đồ ứng với 1000 cm ngoài thực tế.</li>
+      <li>Phải đổi <b>độ dài</b> ra thực tế trước, rồi mới tính diện tích.</li>
+      <li>$100\text{ cm} = 1\text{ m}$.</li>
+    </ul>
+  </div></details>
+  <details class="lg"><summary>✏️ Lời giải</summary><div class="in">
+    <div class="step"><button class="n">1</button><div class="b">
+      <span class="ln">Chiều dài thực tế là: $10 \times 1000 = 10\,000$ (cm) $= 100$ (m)</span>
+      <span class="ln">Chiều rộng thực tế là: $8 \times 1000 = 8\,000$ (cm) $= 80$ (m)</span>
+      <div class="fig">
+        <div class="flow">
+          <div class="chip">10 cm × 8 cm<small>trên bản đồ</small></div>
+          <span class="arrow">→ nhân 1000 →</span>
+          <div class="chip">100 m × 80 m<small>ngoài thực tế</small></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="step"><button class="n">2</button><div class="b">
+      <span class="ln">Diện tích thực tế của mảnh đất là: $100 \times 80 = 8\,000$ (m²)</span>
+      <div class="kq">Đáp án: D.</div>
+    </div></div>
+  </div></details>
+  <details class="ls"><summary>⚠️ Những lỗi sai thường gặp</summary><div class="in">
+    <ul>
+      <li>Tính diện tích trên bản đồ ($80\text{ cm}^2$) rồi nhân 1000, ra $80\,000\text{ cm}^2 = 8\text{ m}^2$. Sai vì diện tích phải nhân $1000 \times 1000$.</li>
+      <li>Đổi đơn vị sai: $10\,000\text{ cm} = 10\text{ m}$ (đúng là 100 m).</li>
+    </ul>
+  </div></details>
+</article>
+
+<!-- ======================= CÂU 9 ======================= -->
+<article class="q" id="c9">
+  <div class="q-head"><span class="no">Câu 9</span><span class="tag">Tự luận – Tỉ số diện tích</span></div>
+  <div class="de">
+    <p>Cho hình vẽ, biết độ dài đoạn $AB$ gấp 3 lần đoạn $AD$, đoạn $CE$ gấp 4 lần đoạn $DE$ và diện tích tam giác $BDE$ bằng $10\text{ cm}^2$. Hỏi tam giác $ABC$ có diện tích bằng bao nhiêu xăng-ti-mét vuông?</p>
+    <div class="fig">
+      <svg viewBox="0 0 360 280" width="320">
+        <g stroke="#1C581F" stroke-width="2" fill="none">
+          <line x1="23.3" y1="63.3" x2="330" y2="250"/><line x1="110" y1="40" x2="80" y2="250"/>
+          <line x1="110" y1="40" x2="330" y2="250"/><line x1="80" y1="250" x2="330" y2="250"/><line x1="23.3" y1="63.3" x2="80" y2="250"/>
+        </g>
+        <g fill="#28222E"><circle cx="23.3" cy="63.3" r="3.5"/><circle cx="110" cy="40" r="3.5"/><circle cx="100" cy="110" r="3.5"/><circle cx="80" cy="250" r="3.5"/><circle cx="330" cy="250" r="3.5"/></g>
+        <g font-size="16" font-weight="700" fill="#28222E"><text x="8" y="58">E</text><text x="104" y="30">A</text><text x="108" y="106">D</text><text x="64" y="268">B</text><text x="334" y="268">C</text></g>
+        <text x="72" y="150" font-size="13" font-weight="700" fill="#1C581F" text-anchor="middle">10</text><text x="72" y="166" font-size="12" font-weight="700" fill="#1C581F" text-anchor="middle">cm²</text>
+      </svg>
+    </div>
+  </div>
+  <details class="kt"><summary>📗 Kiến thức cần nhớ</summary><div class="in">
+    <ul>
+      <li>Hai tam giác có <b>chung chiều cao</b> (chung đỉnh, đáy cùng nằm trên một đường thẳng) thì tỉ số diện tích bằng tỉ số hai đáy.</li>
+      <li>Chia một đoạn thẳng theo tỉ số: $AB$ gấp 3 lần $AD$ thì $DB$ gấp 2 lần $AD$; $CE$ gấp 4 lần $DE$ thì $DC$ gấp 3 lần $DE$.</li>
+    </ul>
+  </div></details>
+  <details class="lg"><summary>✏️ Lời giải</summary><div class="in">
+    <div class="step"><button class="n">1</button><div class="b">
+      <span class="ln">$CE$ gấp 4 lần $DE$ nên $DC$ gấp $4 - 1 = 3$ lần $DE$.</span>
+      <span class="ln">$AB$ gấp 3 lần $AD$ nên $DB$ gấp $3 - 1 = 2$ lần $AD$.</span>
+    </div></div>
+    <div class="step"><button class="n">2</button><div class="b">
+      <span class="ln">Tam giác $BDC$ và tam giác $BDE$ có chung chiều cao hạ từ $B$ xuống đường thẳng $EC$, đáy $DC$ gấp 3 lần đáy $DE$.</span>
+      <span class="ln">Diện tích tam giác $BDC$ là: $10 \times 3 = 30$ (cm²)</span>
+      <div class="fig">
+        <svg viewBox="0 0 360 280" width="320">
+          <polygon points="23.3,63.3 100,110 80,250" fill="#FFF3B0"/>
+          <polygon points="100,110 330,250 80,250" fill="#CEEDCA"/>
+          <polygon points="110,40 100,110 330,250" fill="#e3f1d9"/>
+          <g stroke="#1C581F" stroke-width="2" fill="none">
+            <line x1="23.3" y1="63.3" x2="330" y2="250"/><line x1="110" y1="40" x2="80" y2="250"/>
+            <line x1="110" y1="40" x2="330" y2="250"/><line x1="80" y1="250" x2="330" y2="250"/><line x1="23.3" y1="63.3" x2="80" y2="250"/>
+          </g>
+          <g fill="#28222E"><circle cx="23.3" cy="63.3" r="3.5"/><circle cx="110" cy="40" r="3.5"/><circle cx="100" cy="110" r="3.5"/><circle cx="80" cy="250" r="3.5"/><circle cx="330" cy="250" r="3.5"/></g>
+          <g font-size="16" font-weight="700" fill="#28222E"><text x="8" y="58">E</text><text x="104" y="30">A</text><text x="108" y="106">D</text><text x="64" y="268">B</text><text x="334" y="268">C</text></g>
+          <g font-size="13.5" font-weight="800" fill="#1C581F" text-anchor="middle"><text x="66" y="150">10</text><text x="170" y="220">30</text><text x="160" y="118">15</text></g>
+        </svg>
+        <div class="cap">Vàng: $BDE$ (10 cm²). Xanh đậm hơn: $BDC$ (30 cm²). Xanh nhạt: $ADC$ (15 cm²).</div>
+      </div>
+    </div></div>
+    <div class="step"><button class="n">3</button><div class="b">
+      <span class="ln">Tam giác $ADC$ và tam giác $BDC$ có chung chiều cao hạ từ $C$ xuống đường thẳng $AB$, đáy $AD$ bằng một nửa đáy $DB$.</span>
+      <span class="ln">Diện tích tam giác $ADC$ là: $30 : 2 = 15$ (cm²)</span>
+    </div></div>
+    <div class="step"><button class="n">4</button><div class="b">
+      <span class="ln">Diện tích tam giác $ABC$ là: $30 + 15 = 45$ (cm²)</span>
+      <div class="kq">Đáp số: 45 cm².</div>
+    </div></div>
+  </div></details>
+  <details class="ls"><summary>⚠️ Những lỗi sai thường gặp</summary><div class="in">
+    <ul>
+      <li>Lấy $DC$ gấp 4 lần $DE$ (nhầm $CE$ với $DC$) nên ra $S_{BDC} = 40$ cm².</li>
+      <li>Lấy $AD$ bằng $\dfrac{1}{3}$ của $DB$ (nhầm $AB$ với $DB$) nên ra $S_{ADC} = 10$ cm².</li>
+      <li>Cộng thêm cả diện tích tam giác $BDE$ vào diện tích tam giác $ABC$ (ra 55 cm²), trong khi tam giác $BDE$ nằm ngoài tam giác $ABC$.</li>
+    </ul>
+  </div></details>
+</article>
+
+<!-- ======================= CÂU 10 ======================= -->
+<article class="q" id="c10">
+  <div class="q-head"><span class="no">Câu 10</span><span class="tag">Chu vi – diện tích hình chữ nhật</span></div>
+  <div class="de">
+    <p>Một hình chữ nhật có chu vi là 100 cm. Biết chiều rộng bằng 20 cm thì diện tích hình chữ nhật đó là:</p>
+    <div class="opts"><span><b>A.</b> $400\text{ cm}^2$</span><span><b>B.</b> $200\text{ cm}^2$</span><span><b>C.</b> $60\text{ dm}^2$</span><span><b>D.</b> $600\text{ cm}^2$</span></div>
+  </div>
+  <details class="kt"><summary>📗 Kiến thức cần nhớ</summary><div class="in">
+    <ul>
+      <li>Chu vi hình chữ nhật = (chiều dài + chiều rộng) × 2.</li>
+      <li>Nửa chu vi = chiều dài + chiều rộng.</li>
+      <li>Diện tích hình chữ nhật = chiều dài × chiều rộng.</li>
+    </ul>
+  </div></details>
+  <details class="lg"><summary>✏️ Lời giải</summary><div class="in">
+    <div class="step"><button class="n">1</button><div class="b">
+      <span class="ln">Nửa chu vi hình chữ nhật là: $100 : 2 = 50$ (cm)</span>
+      <span class="ln">Chiều dài hình chữ nhật là: $50 - 20 = 30$ (cm)</span>
+    </div></div>
+    <div class="step"><button class="n">2</button><div class="b">
+      <span class="ln">Diện tích hình chữ nhật là: $30 \times 20 = 600$ (cm²)</span>
+      <div class="kq">Đáp án: D.</div>
+    </div></div>
+  </div></details>
+  <details class="ls"><summary>⚠️ Những lỗi sai thường gặp</summary><div class="in">
+    <ul>
+      <li>Lấy $100 - 20 = 80$ làm chiều dài (quên chia chu vi cho 2).</li>
+      <li>Chọn C vì đổi sai $600\text{ cm}^2 = 60\text{ dm}^2$ (đúng ra $600\text{ cm}^2 = 6\text{ dm}^2$).</li>
+    </ul>
+  </div></details>
+</article>
+
+<!-- ======================= CÂU 11 ======================= -->
+<article class="q" id="c11">
+  <div class="q-head"><span class="no">Câu 11</span><span class="tag">Hình lập phương</span></div>
+  <div class="de">
+    <p>Tính thể tích hình lập phương biết diện tích toàn phần của nó là $54\text{ cm}^2$.</p>
+    <div class="opts"><span><b>A.</b> $54\text{ cm}^3$</span><span><b>B.</b> $27\text{ cm}^3$</span><span><b>C.</b> $2{,}7\text{ dm}^3$</span><span><b>D.</b> $64\text{ cm}^3$</span></div>
+  </div>
+  <details class="kt"><summary>📗 Kiến thức cần nhớ</summary><div class="in">
+    <ul>
+      <li>Hình lập phương có 6 mặt là các hình vuông bằng nhau.</li>
+      <li>Diện tích toàn phần = Diện tích một mặt × 6.</li>
+      <li>Thể tích hình lập phương = cạnh × cạnh × cạnh.</li>
+    </ul>
+  </div></details>
+  <details class="lg"><summary>✏️ Lời giải</summary><div class="in">
+    <div class="step"><button class="n">1</button><div class="b">
+      <span class="ln">Diện tích một mặt của hình lập phương là: $54 : 6 = 9$ (cm²)</span>
+    </div></div>
+    <div class="step"><button class="n">2</button><div class="b">
+      <span class="ln">Vì $3 \times 3 = 9$ nên cạnh của hình lập phương là 3 cm.</span>
+      <div class="fig">
+        <svg viewBox="0 0 220 190" width="200">
+          <polygon points="40,70 140,70 140,170 40,170" fill="#CEEDCA" stroke="#1C581F" stroke-width="2"/>
+          <polygon points="40,70 80,35 180,35 140,70" fill="#F3FAF1" stroke="#1C581F" stroke-width="2"/>
+          <polygon points="140,70 180,35 180,135 140,170" fill="#e7f3e4" stroke="#1C581F" stroke-width="2"/>
+          <text x="90" y="126" font-size="16" font-weight="800" text-anchor="middle" fill="#1C581F">9 cm²</text>
+          <text x="90" y="188" font-size="14" text-anchor="middle" fill="#28222E" font-weight="700">3 cm</text>
+          <text x="26" y="124" font-size="14" text-anchor="middle" fill="#28222E" font-weight="700">3</text>
+        </svg>
+        <div class="cap">Mỗi mặt là hình vuông có diện tích 9 cm², cạnh 3 cm.</div>
+      </div>
+    </div></div>
+    <div class="step"><button class="n">3</button><div class="b">
+      <span class="ln">Thể tích hình lập phương là: $3 \times 3 \times 3 = 27$ (cm³)</span>
+      <div class="kq">Đáp án: B.</div>
+    </div></div>
+  </div></details>
+  <details class="ls"><summary>⚠️ Những lỗi sai thường gặp</summary><div class="in">
+    <ul>
+      <li>Chia cho 4 (nhầm với diện tích xung quanh) nên được diện tích một mặt là 13,5 cm².</li>
+      <li>Lấy cạnh bằng $9 : 3$ hoặc $9 : 2$ thay vì tìm số nhân với chính nó bằng 9.</li>
+      <li>Chọn C vì nhầm $27\text{ cm}^3 = 2{,}7\text{ dm}^3$ (đúng ra $27\text{ cm}^3 = 0{,}027\text{ dm}^3$).</li>
+    </ul>
+  </div></details>
+</article>
+
+<!-- ======================= CÂU 12 ======================= -->
+<article class="q" id="c12">
+  <div class="q-head"><span class="no">Câu 12</span><span class="tag">Thể tích hình hộp chữ nhật</span></div>
+  <div class="de">
+    <p>Một bể nước hình hộp chữ nhật có kích thước đo ở trong lòng bể là: dài 2 m, rộng 1,5 m và cao 12 dm. Biết lượng nước trong bể đang chiếm 75% thể tích bể. Hỏi phải đổ thêm bao nhiêu lít nước nữa để đầy bể?</p>
+    <div class="opts"><span><b>A.</b> 1000 lít</span><span><b>B.</b> 800 lít</span><span><b>C.</b> 900 lít</span><span><b>D.</b> 1200 lít</span></div>
+  </div>
+  <details class="kt"><summary>📗 Kiến thức cần nhớ</summary><div class="in">
+    <ul>
+      <li>Thể tích hình hộp chữ nhật = chiều dài × chiều rộng × chiều cao (cùng đơn vị đo).</li>
+      <li>$1\text{ dm}^3 = 1$ lít; $\;1\text{ m}^3 = 1000\text{ dm}^3 = 1000$ lít.</li>
+      <li>Phần còn trống chiếm $100\% - 75\% = 25\%$ thể tích bể.</li>
+    </ul>
+  </div></details>
+  <details class="lg"><summary>✏️ Lời giải</summary><div class="in">
+    <div class="step"><button class="n">1</button><div class="b">
+      <span class="ln">Đổi cùng đơn vị: $2\text{ m} = 20\text{ dm}$; $\;1{,}5\text{ m} = 15\text{ dm}$.</span>
+      <span class="ln">Thể tích bể là: $20 \times 15 \times 12 = 3600$ (dm³) $= 3600$ (lít)</span>
+    </div></div>
+    <div class="step"><button class="n">2</button><div class="b">
+      <span class="ln">Phần bể còn trống chiếm: $100\% - 75\% = 25\%$ (thể tích bể)</span>
+      <div class="fig">
+        <svg viewBox="0 0 260 190" width="240">
+          <polygon points="40,150 110,150 110,150 40,150" fill="none"/>
+          <polygon points="30,85 170,85 170,170 30,170" fill="#CEEDCA" stroke="none"/>
+          <polygon points="30,85 70,60 210,60 170,85" fill="#9fd49a" fill-opacity=".7" stroke="none"/>
+          <polygon points="170,85 210,60 210,145 170,170" fill="#b9e2b3" stroke="none"/>
+          <g fill="none" stroke="#1C581F" stroke-width="2">
+            <polygon points="30,57 170,57 170,170 30,170"/><polygon points="30,57 70,32 210,32 170,57"/><polyline points="170,57 210,32 210,145 170,170"/>
+          </g>
+          <line x1="30" y1="85" x2="170" y2="85" stroke="#1C581F" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="100" y="130" font-size="15" text-anchor="middle" font-weight="800" fill="#1C581F">75%</text>
+          <text x="100" y="77" font-size="13" text-anchor="middle" font-weight="700" fill="#28222E">25% trống</text>
+        </svg>
+        <div class="cap">Phần xanh là nước (75%), phần trên còn trống (25%).</div>
+      </div>
+    </div></div>
+    <div class="step"><button class="n">3</button><div class="b">
+      <span class="ln">Số lít nước cần đổ thêm là: $3600 \times 25 : 100 = 900$ (lít)</span>
+      <div class="kq">Đáp án: C.</div>
+    </div></div>
+  </div></details>
+  <details class="ls"><summary>⚠️ Những lỗi sai thường gặp</summary><div class="in">
+    <ul>
+      <li>Nhân luôn $2 \times 1{,}5 \times 12 = 36$ mà không đổi các kích thước về cùng đơn vị.</li>
+      <li>Tính lượng nước đang có ($75\%$, ra 2700 lít) thay vì lượng nước cần đổ thêm.</li>
+      <li>Đổi sai $1\text{ m}^3 = 100$ lít.</li>
+    </ul>
+  </div></details>
+</article>
+
+</main>
+
+<script>
+  function toggleAll(open){ document.querySelectorAll('details').forEach(function(d){ d.open = open; }); }
+
+  // Lời giải: bấm vào số để hiện / ẩn từng bước
+  document.querySelectorAll('details.lg .in').forEach(function(box){
+    var ctl = document.createElement('div');
+    ctl.className = 'ctl';
+    ctl.innerHTML = '<button type="button" data-a="1">Hiện tất cả bước</button><button type="button" data-a="0">Ẩn tất cả bước</button>';
+    box.insertBefore(ctl, box.firstChild);
+    ctl.addEventListener('click', function(e){
+      var a = e.target.getAttribute('data-a'); if (a === null) return;
+      box.querySelectorAll('.step').forEach(function(s){ s.classList.toggle('show', a === '1'); });
+    });
+  });
+  document.querySelectorAll('.step').forEach(function(s){
+    var ph = document.createElement('div');
+    ph.className = 'ph';
+    ph.textContent = 'Bấm vào số ' + s.querySelector('button.n').textContent + ' để xem bước này';
+    s.insertBefore(ph, s.querySelector('.b'));
+    var toggle = function(){ s.classList.toggle('show'); };
+    s.querySelector('button.n').addEventListener('click', toggle);
+    ph.addEventListener('click', toggle);
+  });
+  window.addEventListener('beforeprint', function(){ toggleAll(true); });
+
+  // Thanh điều hướng: tự cuộn đến câu (chạy được cả khi trang mở trong khung xem trước)
+  document.querySelectorAll('nav a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var t = document.getElementById(a.getAttribute('href').slice(1));
+      if (!t) return;
+      e.preventDefault();
+      var nav = document.querySelector('nav');
+      var off = (getComputedStyle(nav).position === 'sticky' ? nav.offsetHeight : 0) + 10;
+      window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset - off, behavior: 'smooth' });
+    });
+  });
+</script>
+
+<!-- ======================= CÔNG CỤ VẼ CHÚ THÍCH ======================= -->
+<style>
+  #anno-layer{position:absolute;top:0;left:0;z-index:20;pointer-events:none}
+  #anno-layer.on{pointer-events:auto;touch-action:none}
+  #anno-layer svg{position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible}
+  #anno-layer .anno-item{pointer-events:none}
+  #anno-layer.erase .anno-item{pointer-events:visiblePainted;cursor:pointer}
+  #anno-layer.erase .anno-text{pointer-events:auto}
+  #anno-layer.tool-pen,#anno-layer.tool-hl,#anno-layer.tool-rect{cursor:crosshair}
+  #anno-layer.tool-text{cursor:text}
+  #anno-layer.tool-eraser{cursor:cell}
+  .anno-text{position:absolute;min-width:24px;padding:2px 6px;font:700 20px/1.35 "Be Vietnam Pro","Segoe UI",Arial,sans-serif;white-space:pre-wrap;outline:none;border-radius:6px;pointer-events:none}
+  #anno-layer.tool-text .anno-text{pointer-events:auto}
+  .anno-text:focus{outline:2px dashed var(--signal);background:rgba(255,255,255,.75)}
+  #anno-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:4px;background:#fff;border:1px solid #e3e6e3;border-radius:16px;padding:6px 8px;box-shadow:0 6px 24px rgba(0,0,0,.14)}
+  #anno-bar button{width:38px;height:38px;border:0;border-radius:10px;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+  #anno-bar button:hover{background:var(--mint-soft)}
+  #anno-bar button:focus{outline:none}
+  #anno-bar button:focus-visible{outline:2px solid var(--signal);outline-offset:1px}
+  #anno-bar button.on{background:var(--mint);color:var(--core)}
+  #anno-bar svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  #anno-bar .sep{width:1px;height:26px;background:#e3e6e3;margin:0 4px}
+  #anno-colors{display:flex;gap:5px;padding:0 2px}
+  #anno-colors button{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #cfd5cf}
+  #anno-colors button.on{box-shadow:0 0 0 2.5px var(--core)}
+  #anno-bar.min > :not(.keep){display:none}
+  @media (max-width:600px){ #anno-bar{bottom:10px;gap:2px;padding:4px} #anno-bar button{width:34px;height:34px} }
+  @media print{ #anno-bar,#anno-layer{display:none} }
+</style>
+
+<div id="anno-layer"><svg id="anno-svg" xmlns="http://www.w3.org/2000/svg"></svg></div>
+
+<div id="anno-bar" role="toolbar" aria-label="Công cụ vẽ chú thích">
+  <button type="button" data-tool="pointer" class="on" title="Con trỏ – dùng trang bình thường (phím V, Esc)">
+    <svg viewBox="0 0 24 24"><path d="M4 3l7.5 17 2.3-7.2L21 10.5z"/></svg></button>
+  <button type="button" data-tool="pen" title="Bút vẽ (phím P)">
+    <svg viewBox="0 0 24 24"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/><path d="M14.5 5.5l3 3"/></svg></button>
+  <button type="button" data-tool="hl" title="Bút tô sáng – màu nhạt trong suốt (phím H)">
+    <svg viewBox="0 0 24 24"><path d="M9 11l-5 5v3h3l5-5"/><path d="M9 11l4.5-6.5a2 2 0 0 1 3 0l3 3a2 2 0 0 1 0 3L13 15z"/><path d="M14 21h7" stroke-width="3" stroke="#FFDA0F"/></svg></button>
+  <button type="button" data-tool="rect" title="Khung chữ nhật (phím R)">
+    <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/></svg></button>
+  <button type="button" data-tool="text" title="Viết chữ (phím T)">
+    <svg viewBox="0 0 24 24"><path d="M5 5h14M12 5v14M9 19h6"/></svg></button>
+  <button type="button" data-tool="eraser" title="Tẩy – bấm hoặc kéo qua nét cần xóa (phím E)">
+    <svg viewBox="0 0 24 24"><path d="M8 20h12"/><path d="M4.5 15.5l9-9a2 2 0 0 1 2.8 0l3.2 3.2a2 2 0 0 1 0 2.8L13 19H8z"/><path d="M9 11l5 5"/></svg></button>
+  <span class="sep"></span>
+  <div id="anno-colors"></div>
+  <span class="sep"></span>
+  <button type="button" data-act="undo" title="Hoàn tác (Ctrl+Z)">
+    <svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+  <button type="button" data-act="clear" title="Xóa tất cả nét vẽ">
+    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button type="button" data-act="min" class="keep" title="Thu gọn / mở thanh công cụ">
+    <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+</div>
+
+<script>
+(function(){
+  var NS = 'http://www.w3.org/2000/svg';
+  var layer = document.getElementById('anno-layer');
+  var svg = document.getElementById('anno-svg');
+  var bar = document.getElementById('anno-bar');
+  var colorBox = document.getElementById('anno-colors');
+  var PEN = ['#d23c3c', '#1C581F', '#1f5fbf', '#28222E'];
+  var HL  = ['#FFDA0F', '#5FBD18', '#ff7eb6', '#4fc3f7'];
+  var state = { tool: 'pointer', pen: PEN[0], hl: HL[0] };
+  var history = [];
+  var drawing = null;
+
+  function fit(){
+    layer.style.height = '0px'; layer.style.width = '0px';
+    var d = document.documentElement;
+    layer.style.width = Math.max(d.scrollWidth, d.clientWidth) + 'px';
+    layer.style.height = Math.max(d.scrollHeight, document.body.scrollHeight) + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(document.querySelector('main'));
+
+  function renderColors(){
+    var list = state.tool === 'hl' ? HL : PEN;
+    var cur = state.tool === 'hl' ? state.hl : state.pen;
+    colorBox.innerHTML = '';
+    list.forEach(function(c){
+      var b = document.createElement('button');
+      b.type = 'button'; b.style.background = c;
+      if (state.tool === 'hl') b.style.opacity = '.55';
+      b.title = state.tool === 'hl' ? 'Màu tô sáng' : 'Màu bút';
+      if (c === cur) b.className = 'on';
+      b.addEventListener('click', function(){
+        if (state.tool === 'hl') state.hl = c; else state.pen = c;
+        renderColors();
+      });
+      colorBox.appendChild(b);
+    });
+  }
+
+  function setTool(t){
+    state.tool = t;
+    bar.querySelectorAll('[data-tool]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tool') === t); });
+    layer.className = t === 'pointer' ? '' : ('on tool-' + t + (t === 'eraser' ? ' erase' : ''));
+    renderColors(); fit();
+  }
+
+  function pt(e){ var r = layer.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  function add(el){ el.classList.add('anno-item'); history.push(el); return el; }
+  function eraseAt(e){
+    document.elementsFromPoint(e.clientX, e.clientY).forEach(function(el){
+      if (el.classList && el.classList.contains('anno-item') && layer.contains(el)) el.remove();
+    });
+  }
+
+  layer.addEventListener('pointerdown', function(e){
+    if (state.tool === 'pointer') return;
+    if (state.tool === 'text') {
+      if (e.target.classList.contains('anno-text')) return; // sửa chữ đã có
+      e.preventDefault();
+      var p0 = pt(e);
+      var t = document.createElement('div');
+      t.className = 'anno-text'; t.contentEditable = 'true';
+      t.style.left = (p0.x - 6) + 'px'; t.style.top = (p0.y - 16) + 'px'; t.style.color = state.pen;
+      layer.appendChild(add(t));
+      setTimeout(function(){ t.focus(); }, 0);
+      t.addEventListener('blur', function(){ if (!t.textContent.trim()) t.remove(); });
+      return;
+    }
+    e.preventDefault();
+    layer.setPointerCapture(e.pointerId);
+    if (state.tool === 'eraser') { drawing = { erase: true }; eraseAt(e); return; }
+    var p = pt(e);
+    if (state.tool === 'rect') {
+      var r = document.createElementNS(NS, 'rect');
+      r.setAttribute('x', p.x); r.setAttribute('y', p.y); r.setAttribute('width', 0); r.setAttribute('height', 0);
+      r.setAttribute('rx', 6); r.setAttribute('fill', 'none'); r.setAttribute('stroke', state.pen); r.setAttribute('stroke-width', 3);
+      svg.appendChild(add(r));
+      drawing = { el: r, x0: p.x, y0: p.y };
+      return;
+    }
+    var path = document.createElementNS(NS, 'path');
+    var hl = state.tool === 'hl';
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', hl ? state.hl : state.pen);
+    path.setAttribute('stroke-width', hl ? 20 : 3);
+    path.setAttribute('stroke-linecap', 'round'); path.setAttribute('stroke-linejoin', 'round');
+    if (hl) { path.setAttribute('stroke-opacity', '.38'); path.style.mixBlendMode = 'multiply'; }
+    path.setAttribute('d', 'M' + p.x + ' ' + p.y + ' L' + (p.x + .1) + ' ' + (p.y + .1));
+    svg.appendChild(add(path));
+    drawing = { el: path, d: 'M' + p.x + ' ' + p.y };
+  });
+
+  layer.addEventListener('pointermove', function(e){
+    if (!drawing) return;
+    if (drawing.erase) { eraseAt(e); return; }
+    var p = pt(e);
+    if (drawing.el.tagName === 'rect') {
+      drawing.el.setAttribute('x', Math.min(p.x, drawing.x0)); drawing.el.setAttribute('y', Math.min(p.y, drawing.y0));
+      drawing.el.setAttribute('width', Math.abs(p.x - drawing.x0)); drawing.el.setAttribute('height', Math.abs(p.y - drawing.y0));
+    } else {
+      drawing.d += ' L' + p.x.toFixed(1) + ' ' + p.y.toFixed(1);
+      drawing.el.setAttribute('d', drawing.d);
+    }
+  });
+  function stop(){ drawing = null; }
+  layer.addEventListener('pointerup', stop);
+  layer.addEventListener('pointercancel', stop);
+
+  bar.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    var t = b.getAttribute('data-tool'), a = b.getAttribute('data-act');
+    if (t) setTool(t);
+    if (a === 'undo') { var el; while ((el = history.pop()) && !el.isConnected) {} if (el) el.remove(); }
+    if (a === 'clear' && history.some(function(x){ return x.isConnected; }) && confirm('Xóa tất cả nét vẽ trên trang?')) {
+      history.forEach(function(x){ x.remove(); }); history = [];
+    }
+    if (a === 'min') { bar.classList.toggle('min'); if (bar.classList.contains('min')) setTool('pointer'); }
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.target.isContentEditable || /INPUT|TEXTAREA/.test(e.target.tagName)) { if (e.key === 'Escape') e.target.blur(); return; }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); bar.querySelector('[data-act=undo]').click(); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var map = { v: 'pointer', escape: 'pointer', p: 'pen', h: 'hl', r: 'rect', t: 'text', e: 'eraser' };
+    var t = map[e.key.toLowerCase()];
+    if (t) setTool(t);
+  });
+
+  renderColors();
+})();
+</script>
+
+</body>
+</html>
